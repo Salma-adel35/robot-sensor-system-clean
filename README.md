@@ -1,83 +1,55 @@
-# Robotic Sensor System Simulation
+# Robot Sensor System
 
-**Repository Name:** `robot-sensor-system-clean`
-**Project Lead:** [Salma Adel]
+A C++17 command-line simulation of a robot's sensors. It reads temperature, lidar and camera data, detects faults, and recalibrates the sensors that fail.
 
----
+## What it shows
 
-## Concise Summary and Purpose
+- **Polymorphism:** an abstract `Sensor` class with three sensor types, each with its own reading, calibration and display
+- **Smart pointers:** sensors are held in `std::shared_ptr`, with no manual memory management
+- **STL:** `unordered_map` for lookup by ID, `sort` and `for_each` with lambdas
+- **Error handling:** exceptions and checks for invalid input
 
-This project is a Console-based Simulation of a robotic software architecture designed to manage multiple sensor inputs and perform diagnostic checks.
+## Build and run
 
-**Purpose:** The primary goal is to demonstrate practical proficiency in advanced **C++ Software Engineering principles** including **Runtime Polymorphism**, **Safe Memory Management (Smart Pointers)**, and efficient **STL container usage** for data management.
-
----
-
-## Tools, Languages, and Libraries
-
-| Component | Description |
-| :--- | :--- |
-| **Language** | C++ (Standard C++17) |
-| **Build System** | CMake (version 3.10+) |
-| **Key Libraries** | **Standard Template Library (STL)** for containers (`unordered_map`, `vector`) and algorithms (`sort`, `for_each`). |
-
----
-
-## Directory and File Organization
-
-This project uses a standard modular structure:
-
-robot-sensor-system-clean/ ├── CMakeLists.txt # Project configuration and build rules. ├── include/ # Header files (.h) containing class declarations. │ ├── sensor.h # Base Abstract Sensor Interface. │ └── sensor_manager.h # Manager class declaration. ├── src/ # Source files (.cpp) containing function definitions. │ ├── main.cpp # The CLI menu and main execution loop. │ ├── sensor_manager.cpp # Sensor storage and management logic. │ └── utils.cpp # Implementation of helper functions (IDs, random numbers). └── data/ # Output and configuration files. ├── logs.txt # Sensor reading logs. └── config.txt # System configuration file (if implemented).\
-
----
-
-## Steps to Build and Run the Project
-
-### Prerequisites
-
-* C++17 compliant compiler (GCC/Clang).
-* CMake (version 3.10 or newer).
-
-### Build Instructions
-
-Execute the following commands from the project's root directory:
-
-1.  **Create and enter the build directory:**
-    ```bash
-    mkdir build
-    cd build
-    ```
-2.  **Configure CMake:**
-    ```bash
-    cmake ..
-    ```
-3.  **Compile the project:**
-    ```bash
-    make
-    ```
-
-### Run Instructions
-
-Execute the final program from the `build` directory:
+You need a C++17 compiler and CMake 3.10 or newer.
 
 ```bash
-./robot_sensor_system
+git clone https://github.com/Salma-adel35/robot-sensor-system-clean.git
+cd robot-sensor-system-clean
+cmake -S . -B build
+cmake --build build
+./build/robot_sensor_system
+```
 
-##  CLI Menu Demonstration
-The system runs in a continuous loop, presenting the following options:
+Run it from the project root. The program saves its logs and reports in `data/`, and it cannot find that folder from inside `build/`.
 
-Option,Description,How to Use
-1. Add new sensor,"Dynamically creates and registers a new sensor (Temp, Lidar, Camera).","Enter 1, then select the sensor type."
-3. Read all sensors,Triggers readData() on all sensors. Automatically runs diagnostics every 3 reads.,Enter 3
-5. Run diagnostics,"Immediately executes a health check, identifies ERROR sensors, and performs calibrate().",Enter 5
-8. Sort sensors by reading,Uses std::sort to display a list of sensors sorted by their lastReading.,Enter 8
-9. Simulate fault,"Toggles the isFaulty_ flag on a sensor by its ID, useful for testing diagnostics.","Enter 9, then the Sensor ID."
-10. Exit,Terminates the application.,Enter 10
+## Menu
 
+The program starts with three sensors: an engine temperature sensor, a front lidar and a side camera.
 
+| Option | Action |
+| --- | --- |
+| 1 | Add a sensor (10% chance that it starts with a fault) |
+| 2 | Remove a sensor by ID |
+| 3 | Read all sensors (every third read also runs diagnostics) |
+| 4 | Display all sensors |
+| 5 | Run diagnostics, recalibrate faulty sensors and save a report |
+| 6 | Save readings to `data/logs.txt` |
+| 7 | Show the contents of `data/config.txt` |
+| 8 | Sort sensors by reading |
+| 9 | Turn a simulated fault on or off by ID |
+| 10 | Exit |
 
+## Project layout
 
-Team Members / Collaborators
-Salma Adel (Core Developer, Diagnostics, CLI & Integration)
-Rowan Ali (Sensor Implementation Developer)
-Mohamed Fouad (System Manager Developer)
+```text
+├── include/   Class declarations
+├── src/       Implementations and the menu (main.cpp)
+└── data/      Configuration, logs and diagnostics reports
+```
+
+## Team
+
+- [Salma Adel](https://github.com/Salma-adel35): core development, diagnostics, menu and integration
+- Rowan Ali: sensor implementation
+- Mohamed Fouad: sensor manager
